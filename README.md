@@ -1,6 +1,6 @@
 # Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686687.svg)](https://doi.org/10.5281/zenodo.24686687)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686620.svg)](https://doi.org/10.5281/zenodo.24686620)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
 [![Galería de resultados](https://img.shields.io/badge/Galer%C3%ADa-ver%20online-blue)](https://rixingcl.github.io/SCV-Estimador-UKF/)
 
@@ -69,11 +69,11 @@ Si utilizas este trabajo, puedes citarlo así.
 
 En formato IEEE:
 
-> R. Chen Lin, *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS*. (Versión 1.0.0), Zenodo, 2026, doi: [10.5281/zenodo.24686687](https://doi.org/10.5281/zenodo.24686687).
+> R. Chen Lin, *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS*. Zenodo, 2026, doi: [10.5281/zenodo.24686620](https://doi.org/10.5281/zenodo.24686620).
 
 En formato APA:
 
-> Chen Lin, R. (2026). *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS* (Versión 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24686687
+> Chen Lin, R. (2026). *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS* [Software]. Zenodo. https://doi.org/10.5281/zenodo.24686620
 
 En formato BibTeX:
 
@@ -82,9 +82,8 @@ En formato BibTeX:
   author  = {Chen Lin, Rixing},
   title   = {Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS},
   year    = {2026},
-  version = {1.0.0},
-  doi     = {10.5281/zenodo.24686687},
-  url     = {https://doi.org/10.5281/zenodo.24686687}
+  doi     = {10.5281/zenodo.24686620},
+  url     = {https://doi.org/10.5281/zenodo.24686620}
 }
 ```
 
