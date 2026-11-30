@@ -4,7 +4,7 @@
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
 [![Galería de resultados](https://img.shields.io/badge/Galer%C3%ADa-ver%20online-blue)](https://rixingcl.github.io/SCV-Estimador-UKF/)
 
-Este repositorio contiene el proyecto final de la asignatura de Sistemas de Control de Vehículos, impartida en el Grado de Ingeniería Electrónica, Robótica y Mecatrónica en la Universidad de Málaga, curso 2026-2027.
+Este repositorio contiene el proyecto final de la asignatura de Sistemas de Control de Vehículos (impartida en el Grado de Ingeniería Electrónica, Robótica y Mecatrónica en la Universidad de Málaga, curso 2026-2027) realizado por el estudiante Rixing Chen Lin.
 
 El objetivo del proyecto es, tomando como base el sistema de control de un monoplaza de Formula Student Driverless, implementar mejoras a elección del estudiante en uno o varios módulos de dicho sistema. En este caso, se ha optado por mejorar el **módulo estimador** del sistema.
 
