@@ -1,5 +1,6 @@
 # Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686687.svg)](https://doi.org/10.5281/zenodo.24686687)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
 [![Galería de resultados](https://img.shields.io/badge/Galer%C3%ADa-ver%20online-blue)](https://rixingcl.github.io/SCV-Estimador-UKF/)
 
@@ -32,7 +33,7 @@ En la imagen superior se muestra un esquema de los módulos que componen el sist
 
 ## Estructura del repositorio
 
-El repositorio se organiza en cuatro carpetas:
+El repositorio se organiza en tres carpetas:
 
 | Carpeta | Contenido |
 |---|---|
@@ -68,11 +69,11 @@ Si utilizas este trabajo, puedes citarlo así.
 
 En formato IEEE:
 
-> R. Chen Lin, *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS*. (Versión 1.0.0), GitHub, 2026. [En línea]. Disponible en: https://github.com/RixingCL/SCV-Estimador-UKF
+> R. Chen Lin, *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS*. (Versión 1.0.0), Zenodo, 2026, doi: [10.5281/zenodo.24686687](https://doi.org/10.5281/zenodo.24686687).
 
 En formato APA:
 
-> Chen Lin, R. (2026). *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS* (Versión 1.0.0) [Software]. GitHub. https://github.com/RixingCL/SCV-Estimador-UKF
+> Chen Lin, R. (2026). *Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS* (Versión 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24686687
 
 En formato BibTeX:
 
@@ -82,7 +83,8 @@ En formato BibTeX:
   title   = {Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS},
   year    = {2026},
   version = {1.0.0},
-  url     = {https://github.com/RixingCL/SCV-Estimador-UKF}
+  doi     = {10.5281/zenodo.24686687},
+  url     = {https://doi.org/10.5281/zenodo.24686687}
 }
 ```
 

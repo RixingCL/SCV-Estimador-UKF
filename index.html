@@ -316,15 +316,15 @@ document.addEventListener("keydown", e => {
 $("reset").onclick = () => { GROUPS.forEach(g => selected[g.id].clear()); render(); };
 
 // Cita. Pega aquí el DOI de Zenodo (10.5281/zenodo.NNNNNNN); si está vacío se cita el repositorio.
-const DOI = "";
+const DOI = "10.5281/zenodo.24686687";
 const REPO = "https://github.com/RixingCL/SCV-Estimador-UKF";
 const TITLE = "Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS";
 
 function buildCitation(doi) {
   const link = doi ? `https://doi.org/${doi}` : REPO;
   $("citeIeee").textContent =
-    `R. Chen Lin, ${TITLE}. (Versión 1.0.0), ${doi ? "Zenodo" : "GitHub"}, 2026. ` +
-    (doi ? `doi: ${doi}.` : `[En línea]. Disponible en: ${link}`);
+    `R. Chen Lin, ${TITLE}. (Versión 1.0.0), ${doi ? "Zenodo" : "GitHub"}, 2026` +
+    (doi ? `, doi: ${doi}.` : `. [En línea]. Disponible en: ${link}`);
   $("citeApa").textContent =
     `Chen Lin, R. (2026). ${TITLE} (Versión 1.0.0) [Software]. ${doi ? "Zenodo" : "GitHub"}. ${link}`;
   $("citeBib").textContent = [
