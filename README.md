@@ -37,7 +37,6 @@ El repositorio se organiza en cuatro carpetas:
 | Carpeta | Contenido |
 |---|---|
 | [`módulos/`](módulos) | La carpeta principal: contiene la implementación y los archivos de pruebas. |
-| [`prácticas-base/`](prácticas-base) | Prácticas resueltas realizadas durante la asignatura, que incluyen el modelo base del que se ha partido. Estos archivos han sido proporcionados por el profesor de la asignatura, David Rodríguez Martínez. |
 | [`galería/`](galería) | Imágenes y gráficas con los resultados de las pruebas realizadas durante el desarrollo del proyecto. |
 | [`memoria/`](memoria) | [Memoria del proyecto (PDF)](memoria/memoria-proyecto.pdf), que explica con mayor detalle el desarrollo del proyecto y su fundamento teórico. |
 
@@ -90,5 +89,3 @@ En formato BibTeX:
 ## Licencia
 
 Este repositorio está bajo licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
-
-La licencia no cubre el material de [`prácticas-base/`](prácticas-base) proporcionado por el profesorado.
