@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de gráficas y pruebas · SCV Estimador UKF</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+    --line: #e2e2e0; --accent: #1f6feb; --accent-soft: #e6effd; --chip: #f0f0ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --panel: #1d1d20; --text: #ececef; --muted: #9a9aa2;
+      --line: #2e2e33; --accent: #5b9bff; --accent-soft: #1f2c44; --chip: #26262b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 48px; }
+
+  .filters {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; display: grid; gap: 14px;
+  }
+  .group { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: start; }
+  .group-label { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--chip); color: var(--text);
+    border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer;
+    display: inline-flex; gap: 8px; align-items: center;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .chip:disabled { opacity: .4; cursor: default; border-color: var(--line); }
+  .chip .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] .n { color: var(--accent); }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin: 18px 2px 12px; gap: 12px; flex-wrap: wrap; }
+  .count { color: var(--muted); }
+  .count strong { color: var(--text); }
+  .reset { background: none; border: none; color: var(--accent); font: inherit; cursor: pointer; padding: 4px 0; }
+  .reset:disabled { color: var(--muted); opacity: .5; cursor: default; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  figure {
+    margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; cursor: zoom-in; display: flex; flex-direction: column;
+  }
+  figure:hover { border-color: var(--accent); }
+  figure .img { background: #fff; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+  figure img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  figcaption { padding: 10px 12px; font-size: 13px; border-top: 1px solid var(--line); }
+  figcaption .t { font-weight: 600; }
+  figcaption .f { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+
+  .cite { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; }
+  .cite summary { cursor: pointer; font-weight: 600; }
+  .cite a { color: var(--accent); }
+  .cite-doi { margin: 12px 0 0; }
+  .cite-item { margin-top: 12px; }
+  .cite-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .cite-text {
+    margin: 0; background: var(--chip); border-radius: 8px; padding: 10px 12px; font-size: 13px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  pre.cite-text { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none;
+    flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 10;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: calc(100vh - 110px); background: #fff; border-radius: 6px; }
+  .lightbox .cap { color: #eee; margin-top: 12px; text-align: center; font-size: 14px; }
+  .lightbox .cap .f { color: #aaa; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .lb-btn {
+    position: absolute; background: rgba(255,255,255,.12); color: #fff; border: none; border-radius: 999px;
+    width: 44px; height: 44px; font-size: 22px; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,.25); }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 640px) {
+    .group { grid-template-columns: 1fr; gap: 6px; }
+    .group-label { padding-top: 0; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Galería de gráficas y pruebas</h1>
+  <p>Circuitos y gráficas comparativas con el estimador de estados basado en UKF que se ha implementado y versiones sin estimación de sesgo del giroscopio, así como resultados del estimador basado en EKF original. Acota las figuras usando los filtros.</p>
+</header>
+<main>
+  <details class="cite">
+    <summary>Cómo citar</summary>
+    <p class="cite-doi" id="citeDoi" hidden>DOI: <a id="citeDoiLink" target="_blank" rel="noopener"></a></p>
+    <div class="cite-item">
+      <div class="cite-head"><span>IEEE</span><button type="button" class="reset copy" data-copy="citeIeee">Copiar</button></div>
+      <p class="cite-text" id="citeIeee"></p>
+    </div>
+    <div class="cite-item">
+      <div class="cite-head"><span>APA</span><button type="button" class="reset copy" data-copy="citeApa">Copiar</button></div>
+      <p class="cite-text" id="citeApa"></p>
+    </div>
+    <div class="cite-item">
+      <div class="cite-head"><span>BibTeX</span><button type="button" class="reset copy" data-copy="citeBib">Copiar</button></div>
+      <pre class="cite-text" id="citeBib"></pre>
+    </div>
+  </details>
+  <section class="filters" id="filters"></section>
+  <div class="bar">
+    <div class="count" id="count"></div>
+    <button class="reset" id="reset" type="button">Quitar filtros</button>
+  </div>
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty" hidden>Ninguna figura cumple todos los filtros seleccionados.</div>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Siguiente">›</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+// Carpeta de imágenes (relativa a esta página) y lista de archivos.
+const FOLDER = "galería/";
+const FILES = [
+  "compara_eses_10.png", "compara_eses_5.png", "compara_p5_10.png", "compara_p5_5.png", "compara_trebol_10.png", "compara_trebol_5.png",
+  "EKF_pos_10s_eses.png", "EKF_pos_10s_p5.png", "EKF_pos_10s_trebol.png", "EKF_pos_5s_eses.png", "EKF_pos_5s_p5.png", "EKF_pos_5s_trebol.png",
+  "EKF_pos_std_eses.png", "EKF_pos_std_p5.png", "EKF_pos_std_trebol.png", "EKF_psi_10s_eses.png", "EKF_psi_10s_p5.png", "EKF_psi_10s_trebol.png",
+  "EKF_psi_5s_eses.png", "EKF_psi_5s_p5.png", "EKF_psi_5s_trebol.png", "EKF_psi_std_eses.png", "EKF_psi_std_p5.png", "EKF_psi_std_trebol.png",
+  "EKF_run_10s_eses.png", "EKF_run_10s_p5.png", "EKF_run_10s_trebol.png", "EKF_run_5s_eses.png", "EKF_run_5s_p5.png", "EKF_run_5s_trebol.png",
+  "EKF_run_std_eses.png", "EKF_run_std_p5.png", "EKF_run_std_trebol.png", "UKF_pos_10s_eses.png", "UKF_pos_10s_p5.png", "UKF_pos_10s_trebol.png",
+  "UKF_pos_5s_eses.png", "UKF_pos_5s_p5.png", "UKF_pos_5s_trebol.png", "UKF_pos_std_eses.png", "UKF_pos_std_p5.png", "UKF_pos_std_trebol.png",
+  "UKF_psi_10s_eses.png", "UKF_psi_10s_p5.png", "UKF_psi_10s_trebol.png", "UKF_psi_5s_eses.png", "UKF_psi_5s_p5.png", "UKF_psi_5s_trebol.png",
+  "UKF_psi_std_eses.png", "UKF_psi_std_p5.png", "UKF_psi_std_trebol.png", "UKF_run_10s_eses.png", "UKF_run_10s_p5.png", "UKF_run_10s_trebol.png",
+  "UKF_run_5s_eses.png", "UKF_run_5s_p5.png", "UKF_run_5s_trebol.png", "UKF_run_std_eses.png", "UKF_run_std_p5.png", "UKF_run_std_trebol.png",
+  "UKFc_pos_10s_eses.png", "UKFc_pos_10s_p5.png", "UKFc_pos_10s_trebol.png", "UKFc_pos_5s_eses.png", "UKFc_pos_5s_p5.png", "UKFc_pos_5s_trebol.png",
+  "UKFc_pos_std_eses.png", "UKFc_pos_std_p5.png", "UKFc_pos_std_trebol.png", "UKFc_psi_10s_eses.png", "UKFc_psi_10s_p5.png", "UKFc_psi_10s_trebol.png",
+  "UKFc_psi_5s_eses.png", "UKFc_psi_5s_p5.png", "UKFc_psi_5s_trebol.png", "UKFc_psi_std_eses.png", "UKFc_psi_std_p5.png", "UKFc_psi_std_trebol.png",
+  "UKFc_run_10s_eses.png", "UKFc_run_10s_p5.png", "UKFc_run_10s_trebol.png", "UKFc_run_5s_eses.png", "UKFc_run_5s_p5.png", "UKFc_run_5s_trebol.png",
+  "UKFc_run_std_eses.png", "UKFc_run_std_p5.png", "UKFc_run_std_trebol.png", "UKFn_pos_10s_eses.png", "UKFn_pos_10s_p5.png", "UKFn_pos_10s_trebol.png",
+  "UKFn_pos_5s_eses.png", "UKFn_pos_5s_p5.png", "UKFn_pos_5s_trebol.png", "UKFn_pos_std_eses.png", "UKFn_pos_std_p5.png", "UKFn_pos_std_trebol.png",
+  "UKFn_psi_10s_eses.png", "UKFn_psi_10s_p5.png", "UKFn_psi_10s_trebol.png", "UKFn_psi_5s_eses.png", "UKFn_psi_5s_p5.png", "UKFn_psi_5s_trebol.png",
+  "UKFn_psi_std_eses.png", "UKFn_psi_std_p5.png", "UKFn_psi_std_trebol.png", "UKFn_run_10s_eses.png", "UKFn_run_10s_p5.png", "UKFn_run_10s_trebol.png",
+  "UKFn_run_5s_eses.png", "UKFn_run_5s_p5.png", "UKFn_run_5s_trebol.png", "UKFn_run_std_eses.png", "UKFn_run_std_p5.png", "UKFn_run_std_trebol.png"
+];
+
+// Cada filtro incluye las imágenes cuyo nombre contiene alguno de sus patrones.
+const GROUPS = [
+  { id: "tipo", label: "Tipo", filters: [
+    { id: "compara", label: "Comparación de trayectorias", test: n => n.startsWith("compara_") },
+  ]},
+  { id: "circuito", label: "Circuito", filters: [
+    { id: "eses",   label: "Circuito de recta y curvas", test: n => n.includes("eses") },
+    { id: "p5",     label: "Circuito de gota",           test: n => n.includes("p5") },
+    { id: "trebol", label: "Circuito de trébol",         test: n => n.includes("trebol") },
+  ]},
+  { id: "estimador", label: "Estimador", filters: [
+    { id: "EKF",  label: "EKF",                               test: n => n.includes("EKF_") },
+    { id: "UKF",  label: "UKF implementado",                  test: n => n.includes("UKF_") },
+    { id: "UKFn", label: "UKF sin sesgo",                     test: n => n.includes("UKFn_") },
+    { id: "UKFc", label: "UKF con sesgo constante calibrado", test: n => n.includes("UKFc_") },
+  ]},
+  { id: "magnitud", label: "Gráfica", filters: [
+    { id: "pos", label: "Error de estimación de posición",                     test: n => n.includes("pos") },
+    { id: "psi", label: "Error de estimación de rumbo [+ rechazo por umbral NIS]", test: n => n.includes("psi") },
+    { id: "run", label: "Trayectoria en circuito",                             test: n => n.includes("run") },
+  ]},
+  { id: "gps", label: "GPS", filters: [
+    { id: "std", label: "Sin caída de GPS",            test: n => n.includes("std") },
+    { id: "5s",  label: "Caída de GPS de 5 segundos",  test: n => n.includes("5s") || n.includes("_5") },
+    { id: "10s", label: "Caída de GPS de 10 segundos", test: n => n.includes("10s") || n.includes("_10") },
+  ]},
+];
+
+const selected = Object.fromEntries(GROUPS.map(g => [g.id, new Set()]));
+const ALL = FILES.map(name => ({ name, tags: tagsFor(name) }));
+
+function tagsFor(name) {
+  const tags = {};
+  for (const g of GROUPS) tags[g.id] = g.filters.filter(f => f.test(name)).map(f => f.id);
+  return tags;
+}
+
+// Una imagen pasa si, en cada grupo con selección, cumple al menos uno de los filtros elegidos.
+function passes(item, skipGroup) {
+  return GROUPS.every(g => {
+    if (g.id === skipGroup) return true;
+    const sel = selected[g.id];
+    return sel.size === 0 || item.tags[g.id].some(t => sel.has(t));
+  });
+}
+
+function captionFor(item) {
+  const parts = [];
+  for (const g of GROUPS) {
+    for (const id of item.tags[g.id]) parts.push(g.filters.find(f => f.id === id).label);
+  }
+  return parts.join(" · ");
+}
+
+const $ = id => document.getElementById(id);
+let visible = [];
+
+function buildFilters() {
+  const root = $("filters");
+  for (const g of GROUPS) {
+    const row = document.createElement("div");
+    row.className = "group";
+    row.innerHTML = `<div class="group-label">${g.label}</div><div class="chips"></div>`;
+    const chips = row.querySelector(".chips");
+    for (const f of g.filters) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.group = g.id;
+      b.dataset.filter = f.id;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = `<span>${f.label}</span><span class="n"></span>`;
+      b.addEventListener("click", () => {
+        const s = selected[g.id];
+        s.has(f.id) ? s.delete(f.id) : s.add(f.id);
+        render();
+      });
+      chips.appendChild(b);
+    }
+    root.appendChild(row);
+  }
+}
+
+function render() {
+  // Recuento por chip: cuántas imágenes quedarían si se añadiera ese filtro.
+  document.querySelectorAll(".chip").forEach(b => {
+    const g = b.dataset.group, f = b.dataset.filter;
+    const on = selected[g].has(f);
+    const n = ALL.filter(it => passes(it, g) && it.tags[g].includes(f)).length;
+    b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".n").textContent = n;
+    b.disabled = !on && n === 0;
+  });
+
+  visible = ALL.filter(it => passes(it));
+  const grid = $("grid");
+  grid.replaceChildren(...visible.map((it, i) => {
+    const fig = document.createElement("figure");
+    fig.innerHTML =
+      `<div class="img"><img loading="lazy" alt=""></div>` +
+      `<figcaption><div class="t"></div><div class="f"></div></figcaption>`;
+    const img = fig.querySelector("img");
+    img.src = FOLDER + encodeURIComponent(it.name);
+    img.alt = captionFor(it);
+    fig.querySelector(".t").textContent = captionFor(it);
+    fig.querySelector(".f").textContent = it.name;
+    fig.addEventListener("click", () => openLb(i));
+    return fig;
+  }));
+
+  const active = GROUPS.some(g => selected[g.id].size);
+  $("count").innerHTML = `Mostrando <strong>${visible.length}</strong> de ${ALL.length} figuras`;
+  $("empty").hidden = visible.length !== 0;
+  $("reset").disabled = !active;
+  saveHash();
+}
+
+// Los filtros activos se guardan en la URL para poder compartir una vista concreta.
+function saveHash() {
+  const ids = GROUPS.flatMap(g => [...selected[g.id]]);
+  const h = ids.length ? "#" + ids.join(",") : "";
+  if (location.hash !== h) history.replaceState(null, "", location.pathname + location.search + h);
+}
+function loadHash() {
+  const ids = decodeURIComponent(location.hash.slice(1)).split(",").filter(Boolean);
+  for (const g of GROUPS) for (const f of g.filters) if (ids.includes(f.id)) selected[g.id].add(f.id);
+}
+
+let lbIndex = 0;
+function openLb(i) { lbIndex = i; showLb(); $("lb").classList.add("open"); }
+function closeLb() { $("lb").classList.remove("open"); }
+function stepLb(d) { lbIndex = (lbIndex + d + visible.length) % visible.length; showLb(); }
+function showLb() {
+  const it = visible[lbIndex];
+  $("lbImg").src = FOLDER + encodeURIComponent(it.name);
+  $("lbImg").alt = captionFor(it);
+  $("lbCap").innerHTML = "";
+  const t = document.createElement("div"); t.textContent = captionFor(it);
+  const f = document.createElement("div"); f.className = "f";
+  f.textContent = `${it.name} — ${lbIndex + 1} / ${visible.length}`;
+  $("lbCap").append(t, f);
+}
+$("lbClose").onclick = closeLb;
+$("lbPrev").onclick = e => { e.stopPropagation(); stepLb(-1); };
+$("lbNext").onclick = e => { e.stopPropagation(); stepLb(1); };
+$("lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!$("lb").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") stepLb(-1);
+  if (e.key === "ArrowRight") stepLb(1);
+});
+$("reset").onclick = () => { GROUPS.forEach(g => selected[g.id].clear()); render(); };
+
+// Cita. Pega aquí el DOI de Zenodo (10.5281/zenodo.NNNNNNN); si está vacío se cita el repositorio.
+const DOI = "";
+const REPO = "https://github.com/RixingCL/SCV-Estimador-UKF";
+const TITLE = "Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS";
+
+function buildCitation(doi) {
+  const link = doi ? `https://doi.org/${doi}` : REPO;
+  $("citeIeee").textContent =
+    `R. Chen Lin, ${TITLE}. (Versión 1.0.0), ${doi ? "Zenodo" : "GitHub"}, 2026. ` +
+    (doi ? `doi: ${doi}.` : `[En línea]. Disponible en: ${link}`);
+  $("citeApa").textContent =
+    `Chen Lin, R. (2026). ${TITLE} (Versión 1.0.0) [Software]. ${doi ? "Zenodo" : "GitHub"}. ${link}`;
+  $("citeBib").textContent = [
+    "@software{chenlin2026ukf,",
+    "  author  = {Chen Lin, Rixing},",
+    `  title   = {${TITLE}},`,
+    "  year    = {2026},",
+    "  version = {1.0.0},",
+    ...(doi ? [`  doi     = {${doi}},`] : []),
+    `  url     = {${link}}`,
+    "}",
+  ].join("\n");
+  $("citeDoi").hidden = !doi;
+  $("citeDoiLink").textContent = doi;
+  $("citeDoiLink").href = link;
+}
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($(b.dataset.copy).textContent);
+    b.textContent = "Copiado";
+  } catch {
+    b.textContent = "No se pudo copiar";
+  }
+  setTimeout(() => b.textContent = "Copiar", 2000);
+}));
+
+loadHash();
+buildFilters();
+render();
+buildCitation(DOI);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1226" height="300" viewBox="0 0 1226 300">
+  <title>Diagrama de bloques: sensores, estimador, controles y modelo dinámico</title>
+  <defs>
+    <linearGradient id="gradAzul" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#29B6D1"/>
+      <stop offset="1" stop-color="#B4BAC0"/>
+    </linearGradient>
+    <linearGradient id="gradRojo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF1A1A"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <marker id="punta" viewBox="0 0 11 10" refX="0" refY="5" markerWidth="11" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L11 5 L0 10 Z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+    <path d="M256 58 H309" marker-end="url(#punta)"/>
+    <path d="M458.2 58 H511.2" marker-end="url(#punta)"/>
+    <path d="M542.2 86 V140 Q542.2 150 552.2 150 H571.2" marker-end="url(#punta)"/>
+    <path d="M602.2 178 V232 Q602.2 242 612.2 242 H631.2" marker-end="url(#punta)"/>
+    <path d="M747.6 58 H987.4" marker-end="url(#punta)"/>
+    <path d="M760.9 150 H918.4 Q928.4 150 928.4 140"/>
+    <path d="M884.4 242 H918.4 Q928.4 242 928.4 232 V68 Q928.4 58 938.4 58"/>
+  </g>
+  <g font-family="'Times New Roman', Times, 'Liberation Serif', serif" font-size="20" fill="#000" text-anchor="middle">
+    <rect x="30" y="30" width="226" height="56" rx="12" ry="12" fill="url(#gradAzul)" stroke="#444444" stroke-width="2"/>
+    <text x="143" y="58" dy="0.35em">Mediciones/Sensores</text>
+    <rect x="320" y="30" width="138.2" height="56" rx="12" ry="12" fill="url(#gradRojo)" stroke="#444444" stroke-width="2"/>
+    <text x="389.1" y="58" dy="0.35em">Estimador</text>
+    <rect x="522.2" y="30" width="225.4" height="56" rx="12" ry="12" fill="url(#gradAzul)" stroke="#444444" stroke-width="2"/>
+    <text x="634.9" y="58" dy="0.35em">Control Longitudinal</text>
+    <rect x="582.2" y="122" width="178.7" height="56" rx="12" ry="12" fill="url(#gradAzul)" stroke="#444444" stroke-width="2"/>
+    <text x="671.6" y="150" dy="0.35em">Control Lateral</text>
+    <rect x="642.2" y="214" width="242.2" height="56" rx="12" ry="12" fill="url(#gradAzul)" stroke="#444444" stroke-width="2"/>
+    <text x="763.3" y="242" dy="0.35em">Frenado de emergencia</text>
+    <rect x="998.4" y="30" width="197.6" height="56" rx="12" ry="12" fill="url(#gradAzul)" stroke="#444444" stroke-width="2"/>
+    <text x="1097.2" y="58" dy="0.35em">Modelo dinámico</text>
+  </g>
+</svg>

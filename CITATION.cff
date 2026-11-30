@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si utilizas este trabajo, cítalo con los siguientes datos."
+title: "Proyecto final SCV: Implementación de estimador con UKF y rechazo de medidas anómalas de GPS"
+type: software
+authors:
+  - family-names: "Chen Lin"
+    given-names: "Rixing"
+version: "1.0.0"
+license: MIT
+date-released: "2026-11-30"
+repository-code: "https://github.com/RixingCL/SCV-Estimador-UKF"
+url: "https://rixingcl.github.io/SCV-Estimador-UKF/"
+abstract: "Proyecto final de la asignatura de Sistemas de Control de Vehículos: implementación de un estimador basado en UKF para un monoplaza de Formula Student Driverless."
+keywords:
+  - "Unscented Kalman Filter"
+  - "Extended Kalman Filter"
+  - "estimación de estado"
+  - "Formula Student Driverless"
