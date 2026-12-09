@@ -47,7 +47,7 @@ p.gps_corte = [];   % limites de periodo de perdida de GPS // vacio = sin corte
 p.gyro_bias = 0.05;  % sesgo del giroscopio // idem para otros sensores // opcional
 
 % matrices de ruido
-p.Q = diag([0.02 0.02 0.005 0.1].^2);       % incertidumbre/ruido del proceso de prediccion
+p.Q = diag([0.02 0.02 0.005 0.1].^2);     % incertidumbre/ruido del proceso de prediccion
 p.R = diag([p.gps_sigma p.gps_sigma].^2);   % ruido de medida (GPS)
 
 % frenado de emergencia (TTC)
@@ -67,6 +67,7 @@ p.ukf.kappa = 0;
 p.ukf.prob_gate = 0.99; % probabilidad de aceptacion de medida valida
 p.ukf.gate = 2*gammaincinv(p.ukf.prob_gate, 2/2);   % umbral NIS
 p.ukf.max_rech = 10;    % maximos rechazos consecutivos
+p.Q = diag([0.003 0.003 0.005 0.01].^2);     % ruido de proceso actualizado
 
 %   Aproximacion del sesgo de giroscopio como estado
 p.ukf.P_gyrobias0 = 0.05^2;     % varianza inicial del sesgo
