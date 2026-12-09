@@ -100,7 +100,7 @@
 <body>
 <header>
   <h1>Galería de gráficas y pruebas</h1>
-  <p>Circuitos y gráficas comparativas con el estimador de estados basado en UKF que se ha implementado y versiones sin estimación de sesgo del giroscopio, así como resultados del estimador basado en EKF original. Acota las figuras usando los filtros.</p>
+  <p>Circuitos y gráficas comparativas con el estimador de estados basado en UKF que se ha implementado y versiones sin estimación de sesgo del giroscopio, así como resultados del estimador basado en EKF original. Cada prueba aparece dos veces: con la matriz de ruido de proceso Q original y con la Q ajustada (archivos con sufijo <code>_Qn</code>). Acota las figuras usando los filtros.</p>
 </header>
 <main>
   <details class="cite">
@@ -140,25 +140,44 @@
 // Carpeta de imágenes (relativa a esta página) y lista de archivos.
 const FOLDER = "galería/";
 const FILES = [
-  "compara_eses_10.png", "compara_eses_5.png", "compara_p5_10.png", "compara_p5_5.png", "compara_trebol_10.png", "compara_trebol_5.png",
-  "EKF_pos_10s_eses.png", "EKF_pos_10s_p5.png", "EKF_pos_10s_trebol.png", "EKF_pos_5s_eses.png", "EKF_pos_5s_p5.png", "EKF_pos_5s_trebol.png",
-  "EKF_pos_std_eses.png", "EKF_pos_std_p5.png", "EKF_pos_std_trebol.png", "EKF_psi_10s_eses.png", "EKF_psi_10s_p5.png", "EKF_psi_10s_trebol.png",
-  "EKF_psi_5s_eses.png", "EKF_psi_5s_p5.png", "EKF_psi_5s_trebol.png", "EKF_psi_std_eses.png", "EKF_psi_std_p5.png", "EKF_psi_std_trebol.png",
-  "EKF_run_10s_eses.png", "EKF_run_10s_p5.png", "EKF_run_10s_trebol.png", "EKF_run_5s_eses.png", "EKF_run_5s_p5.png", "EKF_run_5s_trebol.png",
-  "EKF_run_std_eses.png", "EKF_run_std_p5.png", "EKF_run_std_trebol.png", "UKF_pos_10s_eses.png", "UKF_pos_10s_p5.png", "UKF_pos_10s_trebol.png",
-  "UKF_pos_5s_eses.png", "UKF_pos_5s_p5.png", "UKF_pos_5s_trebol.png", "UKF_pos_std_eses.png", "UKF_pos_std_p5.png", "UKF_pos_std_trebol.png",
-  "UKF_psi_10s_eses.png", "UKF_psi_10s_p5.png", "UKF_psi_10s_trebol.png", "UKF_psi_5s_eses.png", "UKF_psi_5s_p5.png", "UKF_psi_5s_trebol.png",
-  "UKF_psi_std_eses.png", "UKF_psi_std_p5.png", "UKF_psi_std_trebol.png", "UKF_run_10s_eses.png", "UKF_run_10s_p5.png", "UKF_run_10s_trebol.png",
-  "UKF_run_5s_eses.png", "UKF_run_5s_p5.png", "UKF_run_5s_trebol.png", "UKF_run_std_eses.png", "UKF_run_std_p5.png", "UKF_run_std_trebol.png",
-  "UKFc_pos_10s_eses.png", "UKFc_pos_10s_p5.png", "UKFc_pos_10s_trebol.png", "UKFc_pos_5s_eses.png", "UKFc_pos_5s_p5.png", "UKFc_pos_5s_trebol.png",
-  "UKFc_pos_std_eses.png", "UKFc_pos_std_p5.png", "UKFc_pos_std_trebol.png", "UKFc_psi_10s_eses.png", "UKFc_psi_10s_p5.png", "UKFc_psi_10s_trebol.png",
-  "UKFc_psi_5s_eses.png", "UKFc_psi_5s_p5.png", "UKFc_psi_5s_trebol.png", "UKFc_psi_std_eses.png", "UKFc_psi_std_p5.png", "UKFc_psi_std_trebol.png",
-  "UKFc_run_10s_eses.png", "UKFc_run_10s_p5.png", "UKFc_run_10s_trebol.png", "UKFc_run_5s_eses.png", "UKFc_run_5s_p5.png", "UKFc_run_5s_trebol.png",
-  "UKFc_run_std_eses.png", "UKFc_run_std_p5.png", "UKFc_run_std_trebol.png", "UKFn_pos_10s_eses.png", "UKFn_pos_10s_p5.png", "UKFn_pos_10s_trebol.png",
-  "UKFn_pos_5s_eses.png", "UKFn_pos_5s_p5.png", "UKFn_pos_5s_trebol.png", "UKFn_pos_std_eses.png", "UKFn_pos_std_p5.png", "UKFn_pos_std_trebol.png",
-  "UKFn_psi_10s_eses.png", "UKFn_psi_10s_p5.png", "UKFn_psi_10s_trebol.png", "UKFn_psi_5s_eses.png", "UKFn_psi_5s_p5.png", "UKFn_psi_5s_trebol.png",
-  "UKFn_psi_std_eses.png", "UKFn_psi_std_p5.png", "UKFn_psi_std_trebol.png", "UKFn_run_10s_eses.png", "UKFn_run_10s_p5.png", "UKFn_run_10s_trebol.png",
-  "UKFn_run_5s_eses.png", "UKFn_run_5s_p5.png", "UKFn_run_5s_trebol.png", "UKFn_run_std_eses.png", "UKFn_run_std_p5.png", "UKFn_run_std_trebol.png"
+  "compara_eses_10.png", "compara_eses_10_Qn.png", "compara_eses_5.png", "compara_eses_5_Qn.png", "compara_p5_10.png", "compara_p5_10_Qn.png",
+  "compara_p5_5.png", "compara_p5_5_Qn.png", "compara_trebol_10.png", "compara_trebol_10_Qn.png", "compara_trebol_5.png", "compara_trebol_5_Qn.png",
+  "EKF_pos_10s_eses.png", "EKF_pos_10s_eses_Qn.png", "EKF_pos_10s_p5.png", "EKF_pos_10s_p5_Qn.png", "EKF_pos_10s_trebol.png", "EKF_pos_10s_trebol_Qn.png",
+  "EKF_pos_5s_eses.png", "EKF_pos_5s_eses_Qn.png", "EKF_pos_5s_p5.png", "EKF_pos_5s_p5_Qn.png", "EKF_pos_5s_trebol.png", "EKF_pos_5s_trebol_Qn.png",
+  "EKF_pos_std_eses.png", "EKF_pos_std_eses_Qn.png", "EKF_pos_std_p5.png", "EKF_pos_std_p5_Qn.png", "EKF_pos_std_trebol.png", "EKF_pos_std_trebol_Qn.png",
+  "EKF_psi_10s_eses.png", "EKF_psi_10s_eses_Qn.png", "EKF_psi_10s_p5.png", "EKF_psi_10s_p5_Qn.png", "EKF_psi_10s_trebol.png", "EKF_psi_10s_trebol_Qn.png",
+  "EKF_psi_5s_eses.png", "EKF_psi_5s_eses_Qn.png", "EKF_psi_5s_p5.png", "EKF_psi_5s_p5_Qn.png", "EKF_psi_5s_trebol.png", "EKF_psi_5s_trebol_Qn.png",
+  "EKF_psi_std_eses.png", "EKF_psi_std_eses_Qn.png", "EKF_psi_std_p5.png", "EKF_psi_std_p5_Qn.png", "EKF_psi_std_trebol.png", "EKF_psi_std_trebol_Qn.png",
+  "EKF_run_10s_eses.png", "EKF_run_10s_eses_Qn.png", "EKF_run_10s_p5.png", "EKF_run_10s_p5_Qn.png", "EKF_run_10s_trebol.png", "EKF_run_10s_trebol_Qn.png",
+  "EKF_run_5s_eses.png", "EKF_run_5s_eses_Qn.png", "EKF_run_5s_p5.png", "EKF_run_5s_p5_Qn.png", "EKF_run_5s_trebol.png", "EKF_run_5s_trebol_Qn.png",
+  "EKF_run_std_eses.png", "EKF_run_std_eses_Qn.png", "EKF_run_std_p5.png", "EKF_run_std_p5_Qn.png", "EKF_run_std_trebol.png", "EKF_run_std_trebol_Qn.png",
+  "UKF_pos_10s_eses.png", "UKF_pos_10s_eses_Qn.png", "UKF_pos_10s_p5.png", "UKF_pos_10s_p5_Qn.png", "UKF_pos_10s_trebol.png", "UKF_pos_10s_trebol_Qn.png",
+  "UKF_pos_5s_eses.png", "UKF_pos_5s_eses_Qn.png", "UKF_pos_5s_p5.png", "UKF_pos_5s_p5_Qn.png", "UKF_pos_5s_trebol.png", "UKF_pos_5s_trebol_Qn.png",
+  "UKF_pos_std_eses.png", "UKF_pos_std_eses_Qn.png", "UKF_pos_std_p5.png", "UKF_pos_std_p5_Qn.png", "UKF_pos_std_trebol.png", "UKF_pos_std_trebol_Qn.png",
+  "UKF_psi_10s_eses.png", "UKF_psi_10s_eses_Qn.png", "UKF_psi_10s_p5.png", "UKF_psi_10s_p5_Qn.png", "UKF_psi_10s_trebol.png", "UKF_psi_10s_trebol_Qn.png",
+  "UKF_psi_5s_eses.png", "UKF_psi_5s_eses_Qn.png", "UKF_psi_5s_p5.png", "UKF_psi_5s_p5_Qn.png", "UKF_psi_5s_trebol.png", "UKF_psi_5s_trebol_Qn.png",
+  "UKF_psi_std_eses.png", "UKF_psi_std_eses_Qn.png", "UKF_psi_std_p5.png", "UKF_psi_std_p5_Qn.png", "UKF_psi_std_trebol.png", "UKF_psi_std_trebol_Qn.png",
+  "UKF_run_10s_eses.png", "UKF_run_10s_eses_Qn.png", "UKF_run_10s_p5.png", "UKF_run_10s_p5_Qn.png", "UKF_run_10s_trebol.png", "UKF_run_10s_trebol_Qn.png",
+  "UKF_run_5s_eses.png", "UKF_run_5s_eses_Qn.png", "UKF_run_5s_p5.png", "UKF_run_5s_p5_Qn.png", "UKF_run_5s_trebol.png", "UKF_run_5s_trebol_Qn.png",
+  "UKF_run_std_eses.png", "UKF_run_std_eses_Qn.png", "UKF_run_std_p5.png", "UKF_run_std_p5_Qn.png", "UKF_run_std_trebol.png", "UKF_run_std_trebol_Qn.png",
+  "UKFc_pos_10s_eses.png", "UKFc_pos_10s_eses_Qn.png", "UKFc_pos_10s_p5.png", "UKFc_pos_10s_p5_Qn.png", "UKFc_pos_10s_trebol.png", "UKFc_pos_10s_trebol_Qn.png",
+  "UKFc_pos_5s_eses.png", "UKFc_pos_5s_eses_Qn.png", "UKFc_pos_5s_p5.png", "UKFc_pos_5s_p5_Qn.png", "UKFc_pos_5s_trebol.png", "UKFc_pos_5s_trebol_Qn.png",
+  "UKFc_pos_std_eses.png", "UKFc_pos_std_eses_Qn.png", "UKFc_pos_std_p5.png", "UKFc_pos_std_p5_Qn.png", "UKFc_pos_std_trebol.png", "UKFc_pos_std_trebol_Qn.png",
+  "UKFc_psi_10s_eses.png", "UKFc_psi_10s_eses_Qn.png", "UKFc_psi_10s_p5.png", "UKFc_psi_10s_p5_Qn.png", "UKFc_psi_10s_trebol.png", "UKFc_psi_10s_trebol_Qn.png",
+  "UKFc_psi_5s_eses.png", "UKFc_psi_5s_eses_Qn.png", "UKFc_psi_5s_p5.png", "UKFc_psi_5s_p5_Qn.png", "UKFc_psi_5s_trebol.png", "UKFc_psi_5s_trebol_Qn.png",
+  "UKFc_psi_std_eses.png", "UKFc_psi_std_eses_Qn.png", "UKFc_psi_std_p5.png", "UKFc_psi_std_p5_Qn.png", "UKFc_psi_std_trebol.png", "UKFc_psi_std_trebol_Qn.png",
+  "UKFc_run_10s_eses.png", "UKFc_run_10s_eses_Qn.png", "UKFc_run_10s_p5.png", "UKFc_run_10s_p5_Qn.png", "UKFc_run_10s_trebol.png", "UKFc_run_10s_trebol_Qn.png",
+  "UKFc_run_5s_eses.png", "UKFc_run_5s_eses_Qn.png", "UKFc_run_5s_p5.png", "UKFc_run_5s_p5_Qn.png", "UKFc_run_5s_trebol.png", "UKFc_run_5s_trebol_Qn.png",
+  "UKFc_run_std_eses.png", "UKFc_run_std_eses_Qn.png", "UKFc_run_std_p5.png", "UKFc_run_std_p5_Qn.png", "UKFc_run_std_trebol.png", "UKFc_run_std_trebol_Qn.png",
+  "UKFn_pos_10s_eses.png", "UKFn_pos_10s_eses_Qn.png", "UKFn_pos_10s_p5.png", "UKFn_pos_10s_p5_Qn.png", "UKFn_pos_10s_trebol.png", "UKFn_pos_10s_trebol_Qn.png",
+  "UKFn_pos_5s_eses.png", "UKFn_pos_5s_eses_Qn.png", "UKFn_pos_5s_p5.png", "UKFn_pos_5s_p5_Qn.png", "UKFn_pos_5s_trebol.png", "UKFn_pos_5s_trebol_Qn.png",
+  "UKFn_pos_std_eses.png", "UKFn_pos_std_eses_Qn.png", "UKFn_pos_std_p5.png", "UKFn_pos_std_p5_Qn.png", "UKFn_pos_std_trebol.png", "UKFn_pos_std_trebol_Qn.png",
+  "UKFn_psi_10s_eses.png", "UKFn_psi_10s_eses_Qn.png", "UKFn_psi_10s_p5.png", "UKFn_psi_10s_p5_Qn.png", "UKFn_psi_10s_trebol.png", "UKFn_psi_10s_trebol_Qn.png",
+  "UKFn_psi_5s_eses.png", "UKFn_psi_5s_eses_Qn.png", "UKFn_psi_5s_p5.png", "UKFn_psi_5s_p5_Qn.png", "UKFn_psi_5s_trebol.png", "UKFn_psi_5s_trebol_Qn.png",
+  "UKFn_psi_std_eses.png", "UKFn_psi_std_eses_Qn.png", "UKFn_psi_std_p5.png", "UKFn_psi_std_p5_Qn.png", "UKFn_psi_std_trebol.png", "UKFn_psi_std_trebol_Qn.png",
+  "UKFn_run_10s_eses.png", "UKFn_run_10s_eses_Qn.png", "UKFn_run_10s_p5.png", "UKFn_run_10s_p5_Qn.png", "UKFn_run_10s_trebol.png", "UKFn_run_10s_trebol_Qn.png",
+  "UKFn_run_5s_eses.png", "UKFn_run_5s_eses_Qn.png", "UKFn_run_5s_p5.png", "UKFn_run_5s_p5_Qn.png", "UKFn_run_5s_trebol.png", "UKFn_run_5s_trebol_Qn.png",
+  "UKFn_run_std_eses.png", "UKFn_run_std_eses_Qn.png", "UKFn_run_std_p5.png", "UKFn_run_std_p5_Qn.png", "UKFn_run_std_trebol.png", "UKFn_run_std_trebol_Qn.png"
 ];
 
 // Cada filtro incluye las imágenes cuyo nombre contiene alguno de sus patrones.
@@ -186,6 +205,10 @@ const GROUPS = [
     { id: "std", label: "Sin caída de GPS",            test: n => n.includes("std") },
     { id: "5s",  label: "Caída de GPS de 5 segundos",  test: n => n.includes("5s") || n.includes("_5") },
     { id: "10s", label: "Caída de GPS de 10 segundos", test: n => n.includes("10s") || n.includes("_10") },
+  ]},
+  { id: "ruido", label: "Matriz Q", filters: [
+    { id: "Qo", label: "Ruido original", test: n => !n.includes("_Qn") },
+    { id: "Qn", label: "Ruido ajustado", test: n => n.includes("_Qn") },
   ]},
 ];
 
