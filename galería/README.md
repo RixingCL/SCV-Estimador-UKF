@@ -12,3 +12,5 @@ Gráficas de las pruebas del proyecto. [Ver y filtrar online](https://rixingcl.g
 | `std`, `5s`, `10s` | Sin caída de GPS, caída de 5 s y de 10 s |
 
 En los archivos `compara_`, el sufijo `_5` o `_10` indica la duración de la caída de GPS.
+
+Cada prueba aparece dos veces: con la matriz Q original y con la Q ajustada (sufijo `_Qn` al final del nombre).
