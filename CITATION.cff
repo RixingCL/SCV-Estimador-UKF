@@ -5,10 +5,10 @@ type: software
 authors:
   - family-names: "Chen Lin"
     given-names: "Rixing"
-version: "1.0.5"
+version: "1.0.6"
 license: MIT
 doi: "10.5281/zenodo.24686620"
-date-released: "2026-12-05"
+date-released: "2026-12-09"
 repository-code: "https://github.com/RixingCL/SCV-Estimador-UKF"
 url: "https://rixingcl.github.io/SCV-Estimador-UKF/"
 abstract: "Proyecto final de la asignatura de Sistemas de Control de Vehículos: implementación de un estimador basado en UKF para un monoplaza de Formula Student Driverless."
